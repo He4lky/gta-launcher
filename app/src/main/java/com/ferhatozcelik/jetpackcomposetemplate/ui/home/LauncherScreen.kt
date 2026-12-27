@@ -470,7 +470,7 @@ private fun CityAndSnow(modifier: Modifier = Modifier) {
                     val lit = (cell + i * 7) % 9 == 0
                     if (lit) {
                         val tint = if ((cell + i) % 3 == 0) Color(0xFF83C8D7) else Color(0xFFFFD58A)
-                        drawRect(tint.copy(alpha = 0.28f + 0.24f * (0.5f + 0.5f * sin(drift * 2 * PI + i + cell))), Offset(wx, wy), Size(2.dp.toPx(), 2.dp.toPx()))
+                        drawRect(tint.copy(alpha = 0.28f + 0.24f * (0.5f + 0.5f * sin(drift * 2 * PI + i + cell).toFloat())), Offset(wx, wy), Size(2.dp.toPx(), 2.dp.toPx()))
                     }
                 }
             }
