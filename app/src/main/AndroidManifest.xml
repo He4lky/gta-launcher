@@ -26,6 +26,12 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <activity
+            android:name=".ui.activitys.CrashReportActivity"
+            android:exported="false"
+            android:process=":crash_report"
+            android:screenOrientation="landscape"
+            android:theme="@style/Theme.MyApplication" />
     </application>
 
 </manifest>

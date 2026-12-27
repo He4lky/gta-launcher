@@ -425,9 +425,12 @@ private fun Garland(modifier: Modifier = Modifier) {
         label = "bulb-pulse"
     )
     Canvas(modifier) {
+        if (size.width <= 0f || size.height <= 0f) return@Canvas
+
         val y = size.height * 0.23f
         drawLine(Color(0xFF4A5552), Offset(0f, y), Offset(size.width, y), 1.dp.toPx())
         val gap = 48.dp.toPx()
+        if (gap <= 0f) return@Canvas
         val count = (size.width / gap).toInt().coerceAtLeast(1)
         for (i in 0..count) {
             val x = i * size.width / count
@@ -449,6 +452,8 @@ private fun CityAndSnow(modifier: Modifier = Modifier) {
         label = "snow-drift"
     )
     Canvas(modifier) {
+        if (size.width <= 0f || size.height <= 0f) return@Canvas
+
         val random = Random(53)
         val buildings = 22
         val baseY = size.height * 0.82f
@@ -504,6 +509,8 @@ private fun FiveEmblem(modifier: Modifier = Modifier) {
     )
     Box(modifier, contentAlignment = Alignment.Center) {
         Canvas(Modifier.fillMaxSize()) {
+            if (size.width <= 0f || size.height <= 0f) return@Canvas
+
             drawCircle(
                 Brush.radialGradient(listOf(Color(0x4478D9A5), Color.Transparent)),
                 radius = size.minDimension * 0.48f,
